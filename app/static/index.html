@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Study Planner</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Campus Study Planner</h1>
+        <p class="subtitle">Organize university courses, assignments, and deadlines</p>
+      </div>
+      <a class="docs-link" href="/docs" target="_blank" rel="noopener">API Docs (Swagger)</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" id="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Courses</span>
+        <strong class="stat-value" id="stat-courses">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Assignments</span>
+        <strong class="stat-value" id="stat-total">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Active (To Do / In Progress)</span>
+        <strong class="stat-value" id="stat-active">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Completion Rate</span>
+        <strong class="stat-value" id="stat-rate">0%</strong>
+      </div>
+    </section>
+
+    <div class="layout-grid">
+      <!-- Courses Column -->
+      <section class="card">
+        <h2>Courses</h2>
+        <form id="course-form" class="stack-form">
+          <input type="text" id="course-code" placeholder="Course code (e.g. IT-301)" required />
+          <input type="text" id="course-name" placeholder="Course name (e.g. Team Project)" required />
+          <input type="text" id="course-instructor" placeholder="Instructor (optional)" />
+          <button type="submit" class="btn btn-primary">Add Course</button>
+        </form>
+
+        <ul id="courses-list" class="courses-list"></ul>
+      </section>
+
+      <!-- Assignments Column -->
+      <section class="card">
+        <div class="section-header">
+          <h2 id="form-title">Add Assignment</h2>
+          <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden">Cancel Edit</button>
+        </div>
+
+        <form id="assignment-form" class="assignment-form">
+          <input type="hidden" id="assignment-id" />
+          <div class="form-row">
+            <select id="assignment-course" required></select>
+            <input type="text" id="assignment-title" placeholder="Assignment title" required />
+          </div>
+          <textarea id="assignment-description" rows="2" placeholder="Description or notes (optional)"></textarea>
+          <div class="form-row three-cols">
+            <input type="date" id="assignment-due" />
+            <select id="assignment-priority">
+              <option value="low">Low Priority</option>
+              <option value="medium" selected>Medium Priority</option>
+              <option value="high">High Priority</option>
+            </select>
+            <select id="assignment-status">
+              <option value="todo" selected>To Do</option>
+              <option value="in_progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" id="assignment-submit-btn">Save Assignment</button>
+        </form>
+
+        <hr class="divider" />
+
+        <div class="filters-bar">
+          <input type="text" id="filter-search" placeholder="Search assignments..." />
+          <select id="filter-course">
+            <option value="">All Courses</option>
+          </select>
+          <select id="filter-status">
+            <option value="">All Statuses</option>
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+          <select id="filter-priority">
+            <option value="">All Priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+
+        <div id="assignments-list" class="assignments-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
